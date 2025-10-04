@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { font-family: 'Cambria', sans-serif; }
+        .cv-container { width: 80%; margin: auto; padding: 20px; border: 1px solid #ddd; border: none;}
+        .cv-header {text-align: center; font-size: 12px; color: red; padding: 0 1px;margin: 1px;border: none;}
+        .cv-header02 {text-align: center; font-size: 12px; color: rgb(0, 0, 150); padding: 0 1px;margin: 1px;border: none;}
+
+        /* Main CV Table */
+        .cv-table { width: 100%; border-collapse: collapse; }
+        .cv-table td { padding: 8px; vertical-align: top; border-bottom: 1px solid #bbb; }
+        .cv-title { font-weight: bold; width: 20%; }
+        .cv-content { width: 80%; }
+
+        /* Styling for Experiences Professionnelles */
+        .experiences-title {text-align: center;font-size: 9px;font-weight: bold;color: rgb(192, 0, 0);padding: 10px; }
+        .experience-table { width: 100%; border-collapse: collapse; }
+        .company-title {text-align: center;font-weight: bold; width: 20%;padding: 0px;color: rgb(0,32,96);}
+        .mission-title {text-align: justify;padding: 0 1px;font-weight: bold; margin: 1px;color: rgb(0,32,96);}
+        .mission-description {text-align: justify;padding: 0 10px;font-size: 10px; margin: 1px;}
+        .mission-title, .mission-description {margin: 1px !important;}
+        .bullet-points {padding-left: 20px;margin-bottom: 1px; }
+        .bullet-points {
+            page-break-inside: auto; /* Allows partial list rendering */
+            page-break-before: avoid; /* Prevents entire list jumping */
+            line-height: 1.2; /* Reduces vertical spacing */
+        }
+        .bullet-points li {margin-bottom: 1px; padding: 2px 0; }
+
+      </style>
+</head>
+<body>
+    <header>
+        <img src="data:image/png;base64,{{ company_logo_base64 }}" alt="Logo" style="height: 50px;"/>
+        <!-- Your header content -->
+    </header>
+        
+    <div class="cv-container">
+        <!-- Header Section -->
+        <div>
+            <!-- <p class="cv-header">INITIALES..... / {{ name }} - {{int_Years_of_experience}} ans d'Expérience</p> -->
+            <div class="cv-header">INITIALES..... / {{ name }} - {{int_Years_of_experience}} ans d'Expérience</div>
+            <div class="cv-header02">TJM souhaité : ..... € / Contact : Janvier au 0783388802 ou sur contact@akazi.fr</div>
+        </div>
+
+        <!-- CV Details Table -->
+        <div>
+            <table class="cv-table">
+                <tr>
+                    <td class="cv-title">Poste:</td>
+                    <td class="cv-content">{{ job_title }}</td>
+                </tr>
+                <tr>
+                    <td class="cv-title">Contact:</td>
+                    <td class="cv-content">{{ contact }}</td>
+                </tr>
+                <tr>
+                    <td class="cv-title">Compétences Fonctionnelles:</td>
+                    <td class="cv-content">
+                        <ul class="bullet-points">
+                            {% for item in functional_skills.split("\n") %}
+                            <li>{{ item.strip() }}</li>
+                            {% endfor %}
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="cv-title">Compétences Techniques:</td>
+                    <td class="cv-content">
+                        <ul class="bullet-points">
+                            {% for item in technical_skills.split("\n") %}
+                            <li>{{ item.strip() }}</li>
+                            {% endfor %}
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="cv-title">Formation:</td>
+                    <td class="cv-content">
+                        <ul class="bullet-points">
+                            {% for item in education.split("\n") %}
+                            <li>{{ item.strip() }}</li>
+                            {% endfor %}
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="cv-title">Langues:</td>
+                    <td class="cv-content">
+                        <ul class="bullet-points">
+                            {% for item in languages.split("\n") %}
+                            <li>{{ item.strip() }}</li>
+                            {% endfor %}
+                        </ul>
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- Experience Section -->
+        <div>
+            <p class="experiences-title">EXPERIENCES PROFESSIONNELLES</p>
+            <table class="experience-table">
+                {% for exp in experiences %}
+                    <tr>
+                        <td class="company-title">
+                            {{ exp.company }} <br>
+                            {{ exp.period }}
+                        </td>
+                        <td class="cv-content">
+                            <div class="mission-title">{{ exp.title }}</div>
+                            <div class="mission-description">{{ exp.summary }}</div>
+                        </td>
+                    </tr>
+                    {% for chunk in exp.tasks %}
+                    <tr>
+                        <td style="width: 20%;"></td> <!-- Empty cell to maintain alignment -->
+                        <td class="cv-content">
+                            <ul class="bullet-points">
+                                {% for item in chunk %}
+                                    <li style="font-size: 10px;">{{ item }}</li>
+                                {% endfor %}
+                            </ul>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                {% endfor %}
+            </table>
+        </div>
+    </div>
+</body>
+</html>

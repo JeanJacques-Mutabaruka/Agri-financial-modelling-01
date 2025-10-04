@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    @page {
+      size: A4;
+      margin: 0.05cm;
+    }
+    body {
+      margin: 0;
+      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    }
+
+    .page-title-00 {
+      text-align: right;
+      font-size: 20px;
+      font-weight: bold;
+      background-color: rgb(255, 255, 255);
+      color: white;
+      padding: 0px;
+      height: 11cm;
+    }
+
+    .page-title-01 {
+      text-align: center;
+      font-size: 30px;
+      font-weight: bold;
+      background-color: rgb(155, 44, 31);
+      color: white;
+      padding: 2px;
+      height: 8cm;
+      vertical-align:middle;
+    }
+
+    .page-title-02 {
+      text-align: center;
+      font-size: 30px;
+      font-weight: bold;
+      background-color: rgb(210, 71, 23);
+      color: black;
+      padding: 2px;
+      height: 3cm;
+      vertical-align:middle;
+    }
+
+    .page-title-03 {
+      text-align: center;
+      font-size: 30px;
+      font-weight: bold;
+      font-style: italic;
+      background-color: rgb(155, 44, 31);
+      color: white;
+      padding: 2px;
+      height: 7cm;
+      vertical-align:middle;
+    }
+
+    .a4-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .col-1 {
+      width: 1.3cm;
+      background-color: rgb(155, 44, 31);
+    }
+
+    .col-2 {
+      width: 1.3cm;
+      background-color: rgb(210, 71, 23);
+    }
+
+    .col-3 {
+      width: 18.6cm;
+      padding-left: 2.5cm;
+    }
+
+    img.logo {height: 5.3cm; width: 7.0cm;}
+
+    img.company-logo {width: 50%;height: auto}
+
+    table {border-collapse: collapse; width: 100%; margin-top: 20px; }
+
+    th, td {border: 0px solid #999; padding: 10px; vertical-align: top; }
+
+    .section-text {display: block;line-height: 1.25;text-align: justify; font-size: 13px;  margin-top: 0; padding-top: 2px;}
+
+    .bullet-list {margin-top: 8px; padding-left: 7px; list-style-type: disc; }
+    .bullet-list li {margin-top: 8px; padding: 2px; font-size: 13px; font-weight: bold; line-height: 1.2;}
+
+    .title {
+      font-weight: bold;
+      background-color: #eee;
+      padding: 5px;
+      margin-bottom: 5px;
+    }
+
+    .title-2pager-cell {
+      text-align: center; align-items: center; 
+      font-size: 20px;
+      font-weight: bold;
+      background-color: rgb(210, 71, 23);
+      color: white;
+      padding: 3px; line-height: 1.0;
+    }
+    #tbl_fundraising_summary {border: 7px solid rgb(210, 71, 23); /* Outer border */
+    border-collapse: collapse; /* Ensures all borders are merged */
+    margin: 0; padding: 0;
+    }
+
+    #tbl_fundraising_summary td, #tbl_fundraising_summary th {border: 7px solid rgb(210, 71, 23);}
+    
+    #tbl_company_country_logo {margin: 0;padding: 0; border: 1px solid rgb(245, 245, 245); border-collapse: collapse;}
+    #tbl_company_country_logo td, #tbl_company_country_logo th {border: 1px solid rgb(240, 240, 240);}
+
+    #tbl_Company_project, #tbl_deal_financials { border: none; border-collapse: collapse; margin: 0; padding: 0; }
+    #tbl_Company_project td, #tbl_Company_project th, #tbl_deal_financials td, #tbl_deal_financials th { border-top: none; border-bottom: none; border-right: 7px solid rgb(210, 71, 23); }
+    #tbl_Company_project td:last-child, #tbl_Company_project th:last-child, #tbl_deal_financials td:last-child, #tbl_deal_financials th:last-child { border-right: none; }
+    
+    #tbl_investment_deal {margin: 15px;padding: 0; border: 1px solid rgb(210, 71, 23); border-collapse: collapse; }
+    #tbl_investment_deal td, #tbl_investment_deal th {margin: 0; padding: 5px 1px; border: 1px solid rgb(210, 71, 23); vertical-align: center;}
+    .deal-criteria {text-align: left;width: 45%;}
+    .deal-value {text-align: center; font-weight: bold; width: 55%;}
+
+  </style>
+
+  <style>
+    .col-left {
+      width: {{ flt_company_project_cols_width }}%;
+      vertical-align: top;
+    }
+    .col-right {
+      width: {{ 100 - flt_company_project_cols_width }}%;
+      vertical-align: top;
+      text-align: center;
+    }
+    #tbl_company_country_logo td {
+      vertical-align: middle;
+      font-weight: bold;
+      font-size: 15px;
+    }
+  </style>
+
+
+</head>
+<body>
+  {% macro render_nested_list(items, level=0) %}
+    {% set bullet_symbols = [ '✓', '•', '➢', '▶','–', '▪',] %}
+    <div style="margin: 0; padding: 2px;">
+    {% for item in items %}
+        {% set bullet = bullet_symbols[level] if level < bullet_symbols|length else bullet_symbols[-1] %}
+        {% set font_size = 13 - level if (13 - level) > 8 else 8 %}
+        {% set style = 'font-weight:normal;' if level == 0 else 'font-style:italic; color:rgb(0,0,255); font-weight:normal;' %}
+        {% set indent = level * 15 %}
+        <div style="margin-left: {{ indent }}px; font-size: {{ font_size }}px; {{ style }}">
+            {{ bullet }} {{ item.text }}
+        </div>
+        {% if item.children %}
+            {{ render_nested_list(item.children, level + 1) }}
+        {% endif %}
+    {% endfor %}
+    </div>
+  {% endmacro %}
+
+  <!-- COVER PAGE TABLE -->
+  <table class="a4-table">
+    <tr>
+      <td class="col-1" rowspan="4"></td>
+      <td class="col-2" rowspan="4"></td>
+      <td class="col-3 page-title-00">
+        <img class="logo" src="{{ bkm_convergencium_logo }}" alt="Convergencium Logo">
+      </td>
+    </tr>
+    <tr>
+      <td class="col-3 page-title-01">
+        2-PAGER PRESENTATION
+        <p><img class="company-logo" src="{{ bkm_Company_logo }}" alt="Company Logo"></p>
+      </td>
+    </tr>
+    <tr>
+      <td class="col-3 page-title-02">CONVERGENCIUM LTD.</td>
+    </tr>
+    <tr>
+      <td class="col-3 page-title-03">
+        <span>{{ bkm_fundraising_type }} FUNDRAISING OF</span> <br>
+        <span>{{ bkm_fundraising_currency }} {{ bkm_fundraising_amount }}</span>
+      </td>
+    </tr>
+  </table>
+
+  <!-- PAGE 2+ TABLES -->
+  <table id="tbl_fundraising_summary">
+    <tr>
+      <td class="col-left">
+        <div class="title-2pager-cell">{{ bkm_fundraising_summary_title }}</div>
+        <div class="section-text">{{ bkm_fundraising_summary_text }}</div>
+      </td>
+      <td class="col-right">
+        <table id="tbl_company_country_logo">
+          <tr>
+            <td style="width: 30%;"><img src="{{ bkm_country_logo }}"></td>
+            <td style="width: 70%;">{{ bkm_country_name }}</td>
+          </tr>
+          <tr>
+            <td colspan="2"><img src="{{ bkm_Company_logo }}" height="40"></td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+  <table id="tbl_Company_project">
+    <tr>
+      <td class="col-left">
+        <div class="title-2pager-cell">About Company & Project</div>
+        <div class="section-text">{{ bkm_company_project_description }}</div>
+      </td>
+      <td class="col-right">
+        <div class="title-2pager-cell">Key Figures</div>
+        <div class="section-text">
+          {{ render_nested_list(bkm_keyfigures) }}        
+        </div>
+      </td>
+    </tr>
+  </table>
+  <table id="tbl_deal_financials">
+    <tr>
+      <td class="col-left">
+        <div class="title-2pager-cell">Problems & Solutions</div>
+        <div class="section-text">{{ render_nested_list(bkm_problems_solutions_text) }}</div>
+      </td>
+      <td class="col-right">
+        <div class="title-2pager-cell">Products & Services</div>
+        <div class="section-text">{{ render_nested_list(bkm_products_services) }}</div>
+        <img src="{{ bkm_products_services_img }}" style="width: 100%;">
+      </td>
+    </tr>
+    <tr>
+      <td class="col-left">
+        <div class="title-2pager-cell">Business Model</div>
+        <div class="section-text">{{ bkm_business_model }}</div>
+        <img src="{{ bkm_business_model_img }}" style="width: 100%;">
+      </td>
+      <td class="col-right">
+        <div class="title-2pager-cell">Market & Competition</div>
+        <div class="section-text">{{ bkm_market_competition }}</div>
+        <img src="{{ bkm_market_competition_img }}" style="width: 100%;">
+      </td>
+    </tr>
+    <tr>
+      <td class="col-left">
+        <div class="title-2pager-cell">Financials</div>
+        <img src="{{ bkm_financials_img }}" style="width: 100%;">
+      </td>
+      <td class="col-right">
+        <div class="title-2pager-cell">BP's key hypothesis</div>
+        <div class="section-text">{{ render_nested_list(bkm_bp_key_hypotheses) }}</div>
+      </td>
+    </tr>
+    <tr>
+      <td class="col-left">
+        <div class="title-2pager-cell">Use of funds</div>
+        {% if bkm_use_of_funds %}
+          <div class="section-text">{{ bkm_use_of_funds }}</div>
+        {% endif %}
+        <img src="{{ bkm_use_of_funds_img }}" style="width: 100%;">
+      </td>
+      <td class="col-right">
+        <div class="title-2pager-cell">Investment deal</div>
+        {% if bkm_use_of_funds %}
+          <div class="section-text">{{ bkm_investment_deal }}</div>
+        {% endif %}
+        <table id="tbl_investment_deal">
+          <thead>
+            <tr><th>CRITERIA</th><th>VALUE</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="deal-criteria">Investment Sector</td><td class="deal-value">{{ bkm_investment_sector }}</td></tr>
+            <tr><td class="deal-criteria">DEBT Amount</td><td class="deal-value">{{ bkm_debt_investment_amount }}</td></tr>
+            <tr><td class="deal-criteria">EQUITY Amount</td><td class="deal-value">{{ bkm_equity_investment_amount }}</td></tr>
+            <tr><td class="deal-criteria">Offered Shares</td><td class="deal-value">{{ bkm_offered_shares }}</td></tr>
+            <tr><td class="deal-criteria">IRR</td><td class="deal-value">{{ bkm_IRR }}</td></tr>
+            <tr><td class="deal-criteria">NPV</td><td class="deal-value">{{ bkm_NPV }}</td></tr>
+            <tr><td class="deal-criteria">Other Information</td><td>{{ bkm_investment_other_info }}</td></tr>
+          </tbody>
+        </table>
+      </td>
+    </tr>
+  </table>
+  
+</body>
+</html>

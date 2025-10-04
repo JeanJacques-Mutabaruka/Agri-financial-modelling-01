@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body {font-family: 'Cambria', sans-serif; }
+        .logo-container {text-align: center; margin-bottom: 10px; }
+        .logo-container img {height: 50px; }
+        .cv-container {width: 100%; margin: auto; }
+        .cv-header {text-align: center; font-size: 15px; color: rgb(192, 0, 0); padding: 0px; }
+        .cv-header02 {text-align: center; font-size: 15px; color: rgb(0, 32, 96); padding: 0px;margin-bottom: 10px;}
+        .cv-table {width: 100%;border-collapse: collapse; }
+        .cv-table td {padding: 8px; vertical-align: top; border-bottom: 1px solid #bbb;}
+        .cv-title {font-weight: bold; font-family:'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif; width: 20%; color: rgb(192, 0, 0); padding: 0px; text-align: center;}
+        .cv-content {width: 80%; margin-left: 10px;}
+        .cv-content-intro {width: 80%; font-weight: bold;font-size: 11px; color: rgb(0, 32, 96);text-align: justify;}
+        .experiences-title {text-align: center; font-size: 11px; font-weight: bold; color: rgb(192, 0, 0); padding: 2px; }
+        .experience-table {width: 100%; border-collapse: collapse;}
+        .experience-table td {vertical-align: top;}
+        .company-title {text-align: center; font-weight: bold; width: 20%; padding-top: 5px; color: rgb(0,32,96);}
+        .new-experience {padding-top: 5px; border-top: 1px solid #bbb;}
+        .mission-title {text-align: justify; padding-top: 5px; font-weight: bold; margin: 1px; color: rgb(0,32,96);}
+        .mission-description {text-align: justify; font-weight: bold; padding: 5px; font-size: 10px; margin: 1px; }
+        .bullet-points {padding-left: 20px; margin-bottom: 1px; page-break-inside: auto; page-break-before: avoid; line-height: 1.2;}
+        .bullet-points li {margin-bottom: 1px; padding: 2px 0;}
+        .bullet-points-experiences {padding-left: 20px; margin-bottom: 1px; page-break-inside: auto; page-break-before: avoid; line-height: 1.2;}
+        .bullet-points-experiences li {margin-bottom: 1px; padding: 2px 0; font-style: italic; }
+
+    </style>
+</head>
+<body>
+
+    <!-- LOGO (REPEATS AT TOP) -->
+    <div class="logo-container">
+        <img src="data:image/png;base64,{{ company_logo_base64 }}" alt="Logo" />
+    </div>
+
+    <!-- CV BODY -->
+    <div class="cv-container">
+        <div>
+            <div class="cv-header">INITIALES {{str_Initials}} / {{ str_speciality }} - {{int_Years_of_experience|int}} ans d'expérience</div>
+            <div class="cv-header02">TJM souhaité : {{str_Tjm}} € / Contact : Janvier au 0783388802 ou sur <span style="color: rgb(250,150,0);">contact@akazi.fr</span></div>
+        </div>
+
+        <div>
+            <table class="cv-table">
+                <tr>
+                    <td class="cv-title">COMPÉTENCES FONCTIONNELLES:</td>
+                    <td class="cv-content"><span class="cv-content-intro">{{str_functional_skills_summary}}</span>
+                        <ul class="bullet-points">
+                            {% for item in str_functional_skills.split("\n") %}
+                            <li>
+                                {% if ":" in item %}
+                                    <strong>{{ item.split(":", 1)[0] }}:</strong>{{ item.split(":", 1)[1] }}
+                                {% else %}
+                                    {{ item.strip() }}
+                                {% endif %}
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="cv-title">COMPÉTENCES TECHNIQUES:</td>
+                    <td class="cv-content "> <span class="cv-content-intro">{{str_technical_skills_summary}}</span>
+                        <ul class="bullet-points">
+                            {% for item in str_technical_skills.split("\n") %}
+
+                            <li>
+                                {% if ":" in item %}
+                                    <strong>{{ item.split(":", 1)[0] }}:</strong>{{ item.split(":", 1)[1] }}
+                                {% else %}
+                                    {{ item.strip() }}
+                                {% endif %}
+                            </li>
+
+                            {% endfor %}
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="cv-title">FORMATION:</td>
+                    <td class="cv-content">
+                        <ul class="bullet-points">
+                            {% for item in str_education.split("\n") %}
+
+                            <li>
+                                {% if ":" in item %}
+                                    <strong>{{ item.split(":", 1)[0] }}:</strong>{{ item.split(":", 1)[1] }}
+                                {% else %}
+                                    {{ item.strip() }}
+                                {% endif %}
+                            </li>
+
+                            {% endfor %}
+                        </ul>
+                    </td>
+                </tr>
+                {%if str_certificates %}
+                <tr>
+                    <td class="cv-title">CERTIFICATS:</td>
+                    <td class="cv-content">
+                        <ul class="bullet-points">
+                            {% for item in str_certificates.split("\n") %}
+
+                            <li>
+                                {% if ":" in item %}
+                                    <strong>{{ item.split(":", 1)[0] }}:</strong>{{ item.split(":", 1)[1] }}
+                                {% else %}
+                                    {{ item.strip() }}
+                                {% endif %}
+                            </li>
+
+                            {% endfor %}
+                        </ul>
+                    </td>
+                </tr>
+                {%endif%}
+                <tr>
+                    <td class="cv-title">LANGUES:</td>
+                    <td class="cv-content">
+                        <ul class="bullet-points">
+                            {% for item in languages.split("\n") %}
+
+                            <li>
+                                {% if ":" in item %}
+                                    <strong>{{ item.split(":", 1)[0] }}:</strong>{{ item.split(":", 1)[1] }}
+                                {% else %}
+                                    {{ item.strip() }}
+                                {% endif %}
+                            </li>
+
+                            {% endfor %}
+                        </ul>
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <div>
+            <p class="experiences-title">EXPERIENCES PROFESSIONNELLES</p>
+            <table class="experience-table">
+                {% for exp in experiences %}
+                    <tr class="new-experience">
+                        <td class="company-title">
+                            {{ exp.company }} <br>
+                            {{ exp.period }}
+                        </td>
+                        <td class="cv-content">
+                            <div class="mission-title">{{ exp.title }}</div>
+                            <div class="mission-description">{{ exp.summary }}</div>
+                        </td>
+                    </tr>
+                    {% for chunk in exp.tasks %}
+                    <tr>
+                        <td style="width: 20%;"></td> <!-- Empty cell to maintain alignment -->
+                        <td class="cv-content">
+                            <ul class="bullet-points-experiences">
+                                {% for item in chunk %}
+                                <li style="font-size: 10px;">
+                                    {% if ":" in item %}
+                                        <strong>{{ item.split(":")[0] }}:</strong>{{ item.split(":", 1)[1] }}
+                                    {% else %}
+                                        {{ item }}
+                                    {% endif %}
+                                </li>
+                                {% endfor %}
+                            </ul>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                {% endfor %}
+            </table>
+        </div>
+    </div>
+    
+</body>
+</html>
