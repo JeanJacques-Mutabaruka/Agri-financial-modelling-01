@@ -1,7 +1,6 @@
 import streamlit as st
 import os
 import boto3
-import logging
 import string
 import random
 import pandas as pd
@@ -17,8 +16,6 @@ from openpyxl.styles import Color, PatternFill, Font, Border, Alignment
 from openpyxl.utils.exceptions import IllegalCharacterError
 from datetime import datetime, timedelta
 from datetime import datetime
-# import django
-# from django.conf import settings
 
 
 # Set the Django settings module (Update with your actual settings module)
@@ -56,8 +53,10 @@ class cls_Aws_ParamfileHandler:
 		"""Initializes an S3 client """
 		try:
 			obj_session = boto3.Session(
-				aws_access_key_id = str_my_AWS_ACCESS_KEY_ID,
-				aws_secret_access_key = str_my_AWS_SECRET_ACCESS_KEY
+				aws_access_key_id = st.secrets["AWS_ACCESS_KEY_ID"],
+				aws_secret_access_key = st.secrets["AWS_SECRET_ACCESS_KEY"]
+				# aws_access_key_id = str_my_AWS_ACCESS_KEY_ID,
+				# aws_secret_access_key = str_my_AWS_SECRET_ACCESS_KEY
 			)
 			# self.obj_logger.fn_log("S3 client initialized successfully.", "INFO")
 			print("S3 client initialized successfully.",)
@@ -92,85 +91,22 @@ class cls_Aws_ParamfileHandler:
 			return True
 		except Exception as var_error:
 			# self.obj_logger.fn_log(f"ERROR: Failed to download {str_s3_key} - {var_error}", "ERROR")
-			print(f"ERROR: Failed to download {str_s3_key} - {var_error}", )
+			#print(f"ERROR: Failed to download {str_s3_key} - {var_error}", )
+			print(f"ERROR: Failed to download...", )
 			return False
 	
 	def get_fromaws_findap_filetypesparams(str_Awsfolder,str_Awsfilename,str_destination_filepath):
 		session = boto3.Session(
-			aws_access_key_id = str_my_AWS_ACCESS_KEY_ID, 
-			aws_secret_access_key = str_my_AWS_SECRET_ACCESS_KEY, 
+			aws_access_key_id = st.secrets["AWS_ACCESS_KEY_ID"], 
+			aws_secret_access_key = st.secrets["AWS_SECRET_ACCESS_KEY"], 
+			# aws_access_key_id = str_my_AWS_ACCESS_KEY_ID, 
+			# aws_secret_access_key = str_my_AWS_SECRET_ACCESS_KEY, 
 		)
 		# Get Findap file with Parameters for files types from AWS S3 bucket.
 		s3 = session.resource('s3')
 		bucket_name = str_my_AWS_STORAGE_BUCKET_NAME
 		str_fullname = str_Awsfolder + str_Awsfilename
 		s3.meta.client.download_file(bucket_name,str_fullname,str_destination_filepath)
-
-
-class cls_Logger:
-    """
-    Centralized logging system that writes logs locally and optionally uploads them to AWS S3.
-    """
-
-    def __init__(self, bln_upload_to_s3: bool = False):
-        self.str_log_filename = self.fn_generate_log_filename()
-        self.str_log_filepath = os.path.join(str_my_MEDIA_ROOT, self.str_log_filename)
-        self.bln_upload_to_s3 = bln_upload_to_s3  # Enable or disable AWS uploads
-
-        # Configure the logger (singleton pattern to avoid duplicate loggers)
-        if not logging.getLogger("FindapLogger").handlers:
-            logging.basicConfig(
-                filename=self.str_log_filepath,
-                level=logging.INFO,
-                format="%(asctime)s - %(levelname)s - %(message)s",
-                datefmt="%Y-%m-%d %H:%M:%S"
-            )
-
-        self.obj_logger = logging.getLogger("FindapLogger")
-
-    def fn_generate_log_filename(self) -> str:
-        """Generates a daily log filename."""
-        return f"Findap_log__V{datetime.today().strftime('%Y-%m-%d')}.txt"
-
-    def fn_log(self, str_message: str, str_level: str = "INFO"):
-        """
-        Writes log messages to the daily log file.
-        :param str_message: Log message
-        :param str_level: Logging level (INFO, ERROR, WARNING, DEBUG)
-        """
-        if str_level == "INFO":
-            self.obj_logger.info(str_message)
-        elif str_level == "ERROR":
-            self.obj_logger.error(str_message)
-        elif str_level == "WARNING":
-            self.obj_logger.warning(str_message)
-        elif str_level == "DEBUG":
-            self.obj_logger.debug(str_message)
-
-        # Print to console (optional)
-        print(f"{datetime.now().strftime('%Y-%m-%d %H:%M:%S')} - {str_level} - {str_message}")
-
-    def fn_upload_log_to_s3(self):
-        """
-        Uploads the log file to AWS S3 (if enabled).
-        """
-        if not self.bln_upload_to_s3:
-            return
-        
-        obj_s3 = boto3.client('s3',
-            aws_access_key_id = str_my_AWS_ACCESS_KEY_ID,
-            aws_secret_access_key = str_my_AWS_SECRET_ACCESS_KEY
-        )
-
-        str_s3_key = f"logs/{self.str_log_filename}"
-        str_bucket_name = str_my_AWS_STORAGE_BUCKET_NAME
-
-        try:
-            obj_s3.upload_file(self.str_log_filepath, str_bucket_name, str_s3_key)
-            # self.fn_log(f"Log file uploaded to S3: {str_s3_key}", "INFO")
-        except Exception as var_error:
-            self.fn_log(f"ERROR uploading log to S3: {var_error}", "ERROR")
-
 
 class cls_Customfiles_Filetypehandler:    
 	# Class-level cache for parameters

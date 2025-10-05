@@ -7,7 +7,6 @@ import xlrd
 import tempfile
 import time  # Import the time module
 import traceback  # For detailed error logging
-import logging
 from datetime import datetime
 from findap_streamlit.Xlsfiles_optimhandler import cls_Customfiles_Filetypehandler as filehandler
 from pivottablejs import pivot_ui
@@ -15,12 +14,15 @@ import streamlit.components.v1 as components
 from st_aggrid import AgGrid, GridOptionsBuilder
 import numpy as np
 
-# Configure logging
-logging.basicConfig(
-    filename="file_processing.log",  # Log file name
-    level=logging.DEBUG,  # Capture debug level and above
-    format="%(asctime)s - %(levelname)s - %(message)s",
-)
+import logging
+# #logging.disable(logging.CRITICAL)
+
+# # Configure logging
+# logging.basicConfig(
+#     filename="file_processing.log",  # Log file name
+#     level=logging.DEBUG,  # Capture debug level and above
+#     format="%(asctime)s - %(levelname)s - %(message)s",
+# )
 
 
 
