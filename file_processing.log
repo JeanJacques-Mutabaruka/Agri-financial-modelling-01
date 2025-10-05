@@ -960,3 +960,43 @@ acf651e10138417c1b977d7b46ccb6e3e3e2a0c245f5d98da46160a44d96f672
 2025-10-05 20:33:34,490 - DEBUG - IORenameFileTask(transfer_id=0, {'final_filename': 'C:\\Users\\jeanj\\OneDrive\\FINDAP\\Agri-Financial-Modelling\\Agri-financial-modelling-01\\Findap_mediafiles\\FINDAP_Filetypes_Parameters.xlsx'}) done waiting for dependent futures
 2025-10-05 20:33:34,490 - DEBUG - Executing task IORenameFileTask(transfer_id=0, {'final_filename': 'C:\\Users\\jeanj\\OneDrive\\FINDAP\\Agri-Financial-Modelling\\Agri-financial-modelling-01\\Findap_mediafiles\\FINDAP_Filetypes_Parameters.xlsx'}) with kwargs {'fileobj': <s3transfer.utils.DeferredOpenFile object at 0x00000262E6DF9D10>, 'final_filename': 'C:\\Users\\jeanj\\OneDrive\\FINDAP\\Agri-Financial-Modelling\\Agri-financial-modelling-01\\Findap_mediafiles\\FINDAP_Filetypes_Parameters.xlsx', 'osutil': <s3transfer.utils.OSUtils object at 0x00000262E6DF8B90>}
 2025-10-05 20:33:34,493 - DEBUG - Releasing acquire 0/None
+2025-10-05 20:35:35,679 - DEBUG - Processing sheet: Purchase Report
+2025-10-05 20:35:35,679 - DEBUG - File Metadata: Category=VAT ANNEXURE PURCHASES V21, HeaderRow=0, CurrentHeaders=['SUPPLIER TIN', 'SUPPLIER NAME', 'NATURE OF GOODS', 'RECEIPT NUMBER', 'RECEIPT ISSUE DATE', 'AMOUNT WITHOUT VAT', 'VAT'], HeaderIndexes=[0, 1, 2, 3, 4, 5, 6], NewHeaders=['SUPPLIER TIN', 'SUPPLIER NAME', 'DESCRIPTION', 'RECEIPT NUMBER', 'TRANSACTION DATE', 'AMOUNT WITHOUT VAT', 'VAT AMOUNT']
+2025-10-05 20:35:35,805 - DEBUG - Processing sheet: Purchase Report
+2025-10-05 20:35:35,805 - DEBUG - File Metadata: Category=VAT ANNEXURE PURCHASES V21, HeaderRow=0, CurrentHeaders=['SUPPLIER TIN', 'SUPPLIER NAME', 'NATURE OF GOODS', 'RECEIPT NUMBER', 'RECEIPT ISSUE DATE', 'AMOUNT WITHOUT VAT', 'VAT'], HeaderIndexes=[0, 1, 2, 3, 4, 5, 6], NewHeaders=['SUPPLIER TIN', 'SUPPLIER NAME', 'DESCRIPTION', 'RECEIPT NUMBER', 'TRANSACTION DATE', 'AMOUNT WITHOUT VAT', 'VAT AMOUNT']
+2025-10-05 20:35:35,978 - DEBUG - Processing sheet: Purchase Report
+2025-10-05 20:35:35,978 - DEBUG - File Metadata: Category=VAT ANNEXURE PURCHASES V21, HeaderRow=0, CurrentHeaders=['SUPPLIER TIN', 'SUPPLIER NAME', 'NATURE OF GOODS', 'RECEIPT NUMBER', 'RECEIPT ISSUE DATE', 'AMOUNT WITHOUT VAT', 'VAT'], HeaderIndexes=[0, 1, 2, 3, 4, 5, 6], NewHeaders=['SUPPLIER TIN', 'SUPPLIER NAME', 'DESCRIPTION', 'RECEIPT NUMBER', 'TRANSACTION DATE', 'AMOUNT WITHOUT VAT', 'VAT AMOUNT']
+2025-10-05 20:35:36,085 - DEBUG - Processing sheet: Purchase Report
+2025-10-05 20:35:36,086 - DEBUG - File Metadata: Category=VAT ANNEXURE PURCHASES V21, HeaderRow=0, CurrentHeaders=['SUPPLIER TIN', 'SUPPLIER NAME', 'NATURE OF GOODS', 'RECEIPT NUMBER', 'RECEIPT ISSUE DATE', 'AMOUNT WITHOUT VAT', 'VAT'], HeaderIndexes=[0, 1, 2, 3, 4, 5, 6], NewHeaders=['SUPPLIER TIN', 'SUPPLIER NAME', 'DESCRIPTION', 'RECEIPT NUMBER', 'TRANSACTION DATE', 'AMOUNT WITHOUT VAT', 'VAT AMOUNT']
+2025-10-05 20:35:36,232 - DEBUG - Processing sheet: Purchase Report
+2025-10-05 20:35:36,232 - DEBUG - File Metadata: Category=VAT ANNEXURE PURCHASES V21, HeaderRow=0, CurrentHeaders=['SUPPLIER TIN', 'SUPPLIER NAME', 'NATURE OF GOODS', 'RECEIPT NUMBER', 'RECEIPT ISSUE DATE', 'AMOUNT WITHOUT VAT', 'VAT'], HeaderIndexes=[0, 1, 2, 3, 4, 5, 6], NewHeaders=['SUPPLIER TIN', 'SUPPLIER NAME', 'DESCRIPTION', 'RECEIPT NUMBER', 'TRANSACTION DATE', 'AMOUNT WITHOUT VAT', 'VAT AMOUNT']
+2025-10-05 20:35:36,408 - DEBUG - Processing sheet: Purchase Report
+2025-10-05 20:35:36,409 - DEBUG - File Metadata: Category=VAT ANNEXURE PURCHASES V21, HeaderRow=0, CurrentHeaders=['SUPPLIER TIN', 'SUPPLIER NAME', 'NATURE OF GOODS', 'RECEIPT NUMBER', 'RECEIPT ISSUE DATE', 'AMOUNT WITHOUT VAT', 'VAT'], HeaderIndexes=[0, 1, 2, 3, 4, 5, 6], NewHeaders=['SUPPLIER TIN', 'SUPPLIER NAME', 'DESCRIPTION', 'RECEIPT NUMBER', 'TRANSACTION DATE', 'AMOUNT WITHOUT VAT', 'VAT AMOUNT']
+2025-10-05 20:35:36,647 - DEBUG - Processing sheet: Purchase Report
+2025-10-05 20:35:36,647 - DEBUG - File Metadata: Category=VAT ANNEXURE PURCHASES V21, HeaderRow=0, CurrentHeaders=['SUPPLIER TIN', 'SUPPLIER NAME', 'NATURE OF GOODS', 'RECEIPT NUMBER', 'RECEIPT ISSUE DATE', 'AMOUNT WITHOUT VAT', 'VAT'], HeaderIndexes=[0, 1, 2, 3, 4, 5, 6], NewHeaders=['SUPPLIER TIN', 'SUPPLIER NAME', 'DESCRIPTION', 'RECEIPT NUMBER', 'TRANSACTION DATE', 'AMOUNT WITHOUT VAT', 'VAT AMOUNT']
+2025-10-05 20:35:36,741 - DEBUG - Processing sheet: Purchase Report
+2025-10-05 20:35:36,742 - DEBUG - File Metadata: Category=VAT ANNEXURE PURCHASES V21, HeaderRow=0, CurrentHeaders=['SUPPLIER TIN', 'SUPPLIER NAME', 'NATURE OF GOODS', 'RECEIPT NUMBER', 'RECEIPT ISSUE DATE', 'AMOUNT WITHOUT VAT', 'VAT'], HeaderIndexes=[0, 1, 2, 3, 4, 5, 6], NewHeaders=['SUPPLIER TIN', 'SUPPLIER NAME', 'DESCRIPTION', 'RECEIPT NUMBER', 'TRANSACTION DATE', 'AMOUNT WITHOUT VAT', 'VAT AMOUNT']
+2025-10-05 20:35:36,840 - DEBUG - Processing sheet: Purchase Report
+2025-10-05 20:35:36,840 - DEBUG - File Metadata: Category=VAT ANNEXURE PURCHASES V21, HeaderRow=0, CurrentHeaders=['SUPPLIER TIN', 'SUPPLIER NAME', 'NATURE OF GOODS', 'RECEIPT NUMBER', 'RECEIPT ISSUE DATE', 'AMOUNT WITHOUT VAT', 'VAT'], HeaderIndexes=[0, 1, 2, 3, 4, 5, 6], NewHeaders=['SUPPLIER TIN', 'SUPPLIER NAME', 'DESCRIPTION', 'RECEIPT NUMBER', 'TRANSACTION DATE', 'AMOUNT WITHOUT VAT', 'VAT AMOUNT']
+2025-10-05 20:35:36,986 - DEBUG - Processing sheet: Purchase Report
+2025-10-05 20:35:36,986 - DEBUG - File Metadata: Category=VAT ANNEXURE PURCHASES V21, HeaderRow=0, CurrentHeaders=['SUPPLIER TIN', 'SUPPLIER NAME', 'NATURE OF GOODS', 'RECEIPT NUMBER', 'RECEIPT ISSUE DATE', 'AMOUNT WITHOUT VAT', 'VAT'], HeaderIndexes=[0, 1, 2, 3, 4, 5, 6], NewHeaders=['SUPPLIER TIN', 'SUPPLIER NAME', 'DESCRIPTION', 'RECEIPT NUMBER', 'TRANSACTION DATE', 'AMOUNT WITHOUT VAT', 'VAT AMOUNT']
+2025-10-05 20:35:37,093 - DEBUG - Processing sheet: Purchase Report
+2025-10-05 20:35:37,093 - DEBUG - File Metadata: Category=VAT ANNEXURE PURCHASES V21, HeaderRow=0, CurrentHeaders=['SUPPLIER TIN', 'SUPPLIER NAME', 'NATURE OF GOODS', 'RECEIPT NUMBER', 'RECEIPT ISSUE DATE', 'AMOUNT WITHOUT VAT', 'VAT'], HeaderIndexes=[0, 1, 2, 3, 4, 5, 6], NewHeaders=['SUPPLIER TIN', 'SUPPLIER NAME', 'DESCRIPTION', 'RECEIPT NUMBER', 'TRANSACTION DATE', 'AMOUNT WITHOUT VAT', 'VAT AMOUNT']
+2025-10-05 20:35:37,238 - DEBUG - Processing sheet: Purchase Report
+2025-10-05 20:35:37,238 - DEBUG - File Metadata: Category=VAT ANNEXURE PURCHASES V21, HeaderRow=0, CurrentHeaders=['SUPPLIER TIN', 'SUPPLIER NAME', 'NATURE OF GOODS', 'RECEIPT NUMBER', 'RECEIPT ISSUE DATE', 'AMOUNT WITHOUT VAT', 'VAT'], HeaderIndexes=[0, 1, 2, 3, 4, 5, 6], NewHeaders=['SUPPLIER TIN', 'SUPPLIER NAME', 'DESCRIPTION', 'RECEIPT NUMBER', 'TRANSACTION DATE', 'AMOUNT WITHOUT VAT', 'VAT AMOUNT']
+2025-10-05 20:35:40,868 - DEBUG - Processing sheet: Parameters
+2025-10-05 20:35:40,868 - DEBUG - File Metadata: Category=UNKNOWN, HeaderRow=None, CurrentHeaders=[], HeaderIndexes=[], NewHeaders=[]
+2025-10-05 20:35:41,622 - DEBUG - Processing sheet: Dafault_Parameters
+2025-10-05 20:35:41,622 - DEBUG - File Metadata: Category=UNKNOWN, HeaderRow=None, CurrentHeaders=[], HeaderIndexes=[], NewHeaders=[]
+2025-10-05 20:35:41,668 - DEBUG - Processing sheet: PurchasesData
+2025-10-05 20:35:41,668 - DEBUG - File Metadata: Category=UNKNOWN, HeaderRow=None, CurrentHeaders=[], HeaderIndexes=[], NewHeaders=[]
+2025-10-05 20:35:41,785 - DEBUG - Processing sheet: Quickbooks
+2025-10-05 20:35:41,785 - DEBUG - File Metadata: Category=UNKNOWN, HeaderRow=None, CurrentHeaders=[], HeaderIndexes=[], NewHeaders=[]
+2025-10-05 20:35:41,827 - DEBUG - Processing sheet: Accountinglines_SAGE
+2025-10-05 20:35:41,827 - DEBUG - File Metadata: Category=UNKNOWN, HeaderRow=None, CurrentHeaders=[], HeaderIndexes=[], NewHeaders=[]
+2025-10-05 20:35:41,869 - DEBUG - Processing sheet: GL
+2025-10-05 20:35:41,870 - DEBUG - File Metadata: Category=UNKNOWN, HeaderRow=None, CurrentHeaders=[], HeaderIndexes=[], NewHeaders=[]
+2025-10-05 20:35:41,916 - DEBUG - Processing sheet: WARNING
+2025-10-05 20:35:41,917 - DEBUG - File Metadata: Category=UNKNOWN, HeaderRow=None, CurrentHeaders=[], HeaderIndexes=[], NewHeaders=[]
+2025-10-05 20:35:41,962 - DEBUG - Processing sheet: Loginfo_ReportAcc
+2025-10-05 20:35:41,962 - DEBUG - File Metadata: Category=UNKNOWN, HeaderRow=None, CurrentHeaders=[], HeaderIndexes=[], NewHeaders=[]
