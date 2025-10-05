@@ -9,15 +9,11 @@ import time  # Import the time module
 import traceback  # For detailed error logging
 import logging
 from datetime import datetime
-# from Findapprocessingcode.Xlsfiles_optimhandler import cls_Customfiles_Filetypehandler as filehandler
 from findap_streamlit.Xlsfiles_optimhandler import cls_Customfiles_Filetypehandler as filehandler
 from pivottablejs import pivot_ui
 import streamlit.components.v1 as components
 from st_aggrid import AgGrid, GridOptionsBuilder
 import numpy as np
-from io import BytesIO
-from findap_streamlit.comparison import cls_Comparison
-import findap_streamlit
 
 # Configure logging
 logging.basicConfig(

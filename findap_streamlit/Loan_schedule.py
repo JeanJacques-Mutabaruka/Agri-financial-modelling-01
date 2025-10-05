@@ -6,9 +6,6 @@ from io import BytesIO
 from findap_streamlit.Xlsfiles_optimhandler import cls_Customfiles_Filetypehandler as filehandler
 from datetime import date,datetime, timedelta
 from dateutil.relativedelta import relativedelta
-import findap_streamlit.comparison
-
-
 
 class cls_Loan_schedule:
 
@@ -308,16 +305,6 @@ class cls_Loan_schedule_display:
                             font-family: Cambria; text-align: center;'>🎯 {str_title_cutoff_ptf} {cls_Loan_schedule.fn_format_numbers(dte_Cutoffdate)}</h5>""",
                             unsafe_allow_html=True)
 
-
-                    # for loan_id in selected_loans:
-                    #     loan_data = st.session_state.loan_schedules[loan_id]
-                    #     loan_data["schedule"]["Instalment Date"] = pd.to_datetime(loan_data["schedule"]["Instalment Date"])
-                    #     # with col_outstanding:
-                    #     obj_wholeschedule = loan_data["schedule"]
-                    #     outstanding_amount = cls_Loan_schedule.fn_format_numbers(cls_Loan_schedule.get_outstanding_amount(obj_wholeschedule, dte_Cutoffdate))
-
-                    #     st.markdown(f"<h5 style='color: black;'>💰 Outstanding Amount:</h5>", unsafe_allow_html=True)
-                    #     st.markdown(f"<h5 style='color: blue; font-weight: bold;'>{outstanding_amount}</h5>", unsafe_allow_html=True)
                     # Initialize Cutoff Portfolio DataFrame
                     df_Cutoff_portfolio = pd.DataFrame(columns=[
                         "LOAN ID", "FROM", "TO", "NB of instalments",

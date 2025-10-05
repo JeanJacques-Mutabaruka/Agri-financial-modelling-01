@@ -3,11 +3,8 @@ import streamlit as st
 import pandas as pd
 from st_aggrid import AgGrid, GridOptionsBuilder
 from io import BytesIO
-# from Findapprocessingcode.Xlsfiles_optimhandler import cls_Customfiles_Filetypehandler as filehandler
 from findap_streamlit.Xlsfiles_optimhandler import cls_Customfiles_Filetypehandler as filehandler
 from datetime import datetime, timedelta
-import findap_streamlit
-import findap_streamlit.comparison
 
 class cls_Comparison:
     

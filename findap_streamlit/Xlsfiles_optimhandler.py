@@ -1,3 +1,4 @@
+import streamlit as st
 import os
 import boto3
 import logging
@@ -15,29 +16,28 @@ from io import BytesIO
 from openpyxl.styles import Color, PatternFill, Font, Border, Alignment
 from openpyxl.utils.exceptions import IllegalCharacterError
 from datetime import datetime, timedelta
-from django.conf import settings
 from datetime import datetime
-import os
-import django
+# import django
+# from django.conf import settings
+
 
 # Set the Django settings module (Update with your actual settings module)
+"""
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'Findap.settings')
 django.setup()
-
+str_my_AWS_STORAGE_BUCKET_NAME = settings.AWS_STORAGE_BUCKET_NAME
+str_my_MEDIA_ROOT = settings.MEDIA_ROOT
+str_my_AWS_ACCESS_KEY_ID = settings.AWS_ACCESS_KEY_ID
+str_my_AWS_SECRET_ACCESS_KEY = settings.AWS_SECRET_ACCESS_KEY
 """
-class cls_aws_Filesparameters:
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+str_my_MEDIA_ROOT = MEDIA_ROOT = os.path.join(BASE_DIR, 'Findap_mediafiles')
 
-	def get_fromaws_findap_filetypesparams(str_Awsfolder,str_Awsfilename,str_destination_filepath):
-		session = boto3.Session(
-			aws_access_key_id=settings.AWS_ACCESS_KEY_ID, 
-			aws_secret_access_key=settings.AWS_SECRET_ACCESS_KEY, 
-		)
-		# Get Findap file with Parameters for files types from AWS S3 bucket.
-		s3 = session.resource('s3')
-		bucket_name = settings.AWS_STORAGE_BUCKET_NAME
-		str_fullname = str_Awsfolder + str_Awsfilename
-		s3.meta.client.download_file(bucket_name,str_fullname,str_destination_filepath)
-"""
+str_my_AWS_STORAGE_BUCKET_NAME = st.secrets["AWS_STORAGE_BUCKET_NAME"]
+str_my_AWS_ACCESS_KEY_ID = st.secrets["AWS_ACCESS_KEY_ID"]
+str_my_AWS_SECRET_ACCESS_KEY = st.secrets["AWS_SECRET_ACCESS_KEY"]
+
+
 class cls_Aws_ParamfileHandler:
 	"""
 	Handles AWS S3 interactions for downloading parameter files needed for processing.
@@ -50,14 +50,14 @@ class cls_Aws_ParamfileHandler:
 		"""
 		# self.obj_logger = obj_logger  # Centralized logger
 		self.obj_s3 = self.fn_initialize_s3_client()
-		self.str_bucket_name = settings.AWS_STORAGE_BUCKET_NAME
+		self.str_bucket_name = str_my_AWS_STORAGE_BUCKET_NAME
 
 	def fn_initialize_s3_client(self):
-		"""Initializes an S3 client using Django settings."""
+		"""Initializes an S3 client """
 		try:
 			obj_session = boto3.Session(
-				aws_access_key_id=settings.AWS_ACCESS_KEY_ID,
-				aws_secret_access_key=settings.AWS_SECRET_ACCESS_KEY
+				aws_access_key_id = str_my_AWS_ACCESS_KEY_ID,
+				aws_secret_access_key = str_my_AWS_SECRET_ACCESS_KEY
 			)
 			# self.obj_logger.fn_log("S3 client initialized successfully.", "INFO")
 			print("S3 client initialized successfully.",)
@@ -97,12 +97,12 @@ class cls_Aws_ParamfileHandler:
 	
 	def get_fromaws_findap_filetypesparams(str_Awsfolder,str_Awsfilename,str_destination_filepath):
 		session = boto3.Session(
-			aws_access_key_id=settings.AWS_ACCESS_KEY_ID, 
-			aws_secret_access_key=settings.AWS_SECRET_ACCESS_KEY, 
+			aws_access_key_id = str_my_AWS_ACCESS_KEY_ID, 
+			aws_secret_access_key = str_my_AWS_SECRET_ACCESS_KEY, 
 		)
 		# Get Findap file with Parameters for files types from AWS S3 bucket.
 		s3 = session.resource('s3')
-		bucket_name = settings.AWS_STORAGE_BUCKET_NAME
+		bucket_name = str_my_AWS_STORAGE_BUCKET_NAME
 		str_fullname = str_Awsfolder + str_Awsfilename
 		s3.meta.client.download_file(bucket_name,str_fullname,str_destination_filepath)
 
@@ -114,7 +114,7 @@ class cls_Logger:
 
     def __init__(self, bln_upload_to_s3: bool = False):
         self.str_log_filename = self.fn_generate_log_filename()
-        self.str_log_filepath = os.path.join(settings.MEDIA_ROOT, self.str_log_filename)
+        self.str_log_filepath = os.path.join(str_my_MEDIA_ROOT, self.str_log_filename)
         self.bln_upload_to_s3 = bln_upload_to_s3  # Enable or disable AWS uploads
 
         # Configure the logger (singleton pattern to avoid duplicate loggers)
@@ -157,18 +157,17 @@ class cls_Logger:
         if not self.bln_upload_to_s3:
             return
         
-        obj_s3 = boto3.client(
-            's3',
-            aws_access_key_id=settings.AWS_ACCESS_KEY_ID,
-            aws_secret_access_key=settings.AWS_SECRET_ACCESS_KEY
+        obj_s3 = boto3.client('s3',
+            aws_access_key_id = str_my_AWS_ACCESS_KEY_ID,
+            aws_secret_access_key = str_my_AWS_SECRET_ACCESS_KEY
         )
 
         str_s3_key = f"logs/{self.str_log_filename}"
-        str_bucket_name = settings.AWS_STORAGE_BUCKET_NAME
+        str_bucket_name = str_my_AWS_STORAGE_BUCKET_NAME
 
         try:
             obj_s3.upload_file(self.str_log_filepath, str_bucket_name, str_s3_key)
-            self.fn_log(f"Log file uploaded to S3: {str_s3_key}", "INFO")
+            # self.fn_log(f"Log file uploaded to S3: {str_s3_key}", "INFO")
         except Exception as var_error:
             self.fn_log(f"ERROR uploading log to S3: {var_error}", "ERROR")
 
@@ -188,7 +187,7 @@ class cls_Customfiles_Filetypehandler:
 
 	str_param_folder = "FINDAP_FILES PARAMETERS/"
 	str_param_filename = "FINDAP_Filetypes_Parameters.xlsx"
-	str_local_filepath = os.path.join(settings.MEDIA_ROOT, str_param_filename)
+	str_local_filepath = os.path.join(str_my_MEDIA_ROOT, str_param_filename)
 
 	# def __init__(self, obj_logger, obj_aws_param_handler):
 	def __init__(self, obj_aws_param_handler):
@@ -199,7 +198,7 @@ class cls_Customfiles_Filetypehandler:
 		self.obj_aws_param_handler = obj_aws_param_handler
 		self.str_param_folder = "FINDAP_FILES PARAMETERS/"
 		self.str_param_filename = "FINDAP_Filetypes_Parameters.xlsx"
-		self.str_local_filepath = os.path.join(settings.MEDIA_ROOT, self.str_param_filename)
+		self.str_local_filepath = os.path.join(str_my_MEDIA_ROOT, self.str_param_filename)
 
 		# Ensure parameter file is downloaded ONCE during initialization
 		self.fn_ensure_paramfile()
@@ -212,7 +211,7 @@ class cls_Customfiles_Filetypehandler:
 		bln_download_success = self.obj_aws_param_handler.fn_download_paramfile(
 			cls_Customfiles_Filetypehandler.str_param_folder,
 			cls_Customfiles_Filetypehandler.str_param_filename,
-			settings.MEDIA_ROOT
+			str_my_MEDIA_ROOT
 		)
 		if not bln_download_success:
 			# self.obj_logger.fn_log("ERROR: Parameter file could not be retrieved. Processing may fail.", "ERROR")
@@ -227,11 +226,11 @@ class cls_Customfiles_Filetypehandler:
 		if not cls.bln_parameters_loaded:
 			try:
 				# Check if the directory exists, and create it if it doesn't
-				if not os.path.exists(os.path.normpath(settings.MEDIA_ROOT)):
-					os.makedirs(os.path.normpath(settings.MEDIA_ROOT), exist_ok=True)  # Creates all intermediate directories if needed
-					# print('{}: MEDIA ROOT folder has been created : {}'.format(datetime.now(),os.path.normpath(settings.MEDIA_ROOT)))
+				if not os.path.exists(os.path.normpath(str_my_MEDIA_ROOT)):
+					os.makedirs(os.path.normpath(str_my_MEDIA_ROOT), exist_ok=True)  # Creates all intermediate directories if needed
+					# print('{}: MEDIA ROOT folder has been created : {}'.format(datetime.now(),os.path.normpath(str_my_MEDIA_ROOT)))
 				
-				str_local_filepath = os.path.normpath(os.path.join(settings.MEDIA_ROOT, cls.str_param_filename))
+				str_local_filepath = os.path.normpath(os.path.join(str_my_MEDIA_ROOT, cls.str_param_filename))
 				cls_Aws_ParamfileHandler.get_fromaws_findap_filetypesparams(cls_Customfiles_Filetypehandler.str_param_folder,
 												   cls_Customfiles_Filetypehandler.str_param_filename,
 												   str_local_filepath
@@ -473,7 +472,7 @@ class cls_Customfiles_Filetypehandler:
 		if str(obj_file)[-4:] == '.csv':
 			df_mysheetdataAll = pd.read_csv(obj_file, header=int_headerrow, na_filter=False)
 		else:
-			str_temp_filepath = os.path.normpath(os.path.join(settings.MEDIA_ROOT, str(obj_file)))
+			str_temp_filepath = os.path.normpath(os.path.join(str_my_MEDIA_ROOT, str(obj_file)))
 			if str(obj_file)[-4:] == '.xls':
 				obj_file.seek(0)
 				wbk_myworkbook=xlrd.open_workbook(file_contents=obj_file.read())
@@ -555,15 +554,6 @@ class cls_Customfiles_Filetypehandler:
 			df_mysheetdataAll = df_mysheetdataAll.map(cls_Customfiles_Filetypehandler.fn_clean_illegal_characters)
 
 		if not df_mysheetdataAll.empty:
-			"""
-			str_destination_filepath = os.path.normpath(os.path.join(settings.MEDIA_ROOT, str_Paramfilename))
-			if os.path.isfile(str_destination_filepath):
-				os.remove(str_destination_filepath)
-			cls_Aws_ParamfileHandler.get_fromaws_findap_filetypesparams(str_Paramfolder, str_Paramfilename, str_Paramfilename)
-			df_Dataformat = pd.read_excel(str_Paramfilename, sheet_name='Dataformat', na_filter=False, engine='openpyxl')
-			df_categories_params = pd.read_excel(str_Paramfilename, sheet_name='Categories_sheetnames', na_filter=False, engine='openpyxl')
-			df_mysheetdataAll['DATA GROUP'] = df_categories_params.loc[df_categories_params['CATEGORY'] == str_Filecategory, 'DATA GROUP'].values[0]
-			"""
 			cls.load_parameters()
 			df_mysheetdataAll['DATA GROUP'] = cls.df_Categoriesparams.loc[cls.df_Categoriesparams['CATEGORY'] == str_Filecategory, 'DATA GROUP'].values[0]
 			df_mysheetdataAll['CATEGORY GROUP'] = cls.df_Categoriesparams.loc[cls.df_Categoriesparams['CATEGORY'] == str_Filecategory, 'CATEGORY GROUP'].values[0]
@@ -619,7 +609,7 @@ class cls_Customfiles_Filetypehandler:
 		else:
 			df_myfile = pd.read_excel(obj_file,sheet_name=0, header=0,na_filter=False,engine='openpyxl',)
 			
-		str_destination_filepath = os.path.normpath(os.path.join(settings.MEDIA_ROOT, str_Paramfilename))
+		str_destination_filepath = os.path.normpath(os.path.join(str_my_MEDIA_ROOT, str_Paramfilename))
 		if os.path.isfile(str_destination_filepath):
 			os.remove(str_destination_filepath)
 		cls_Aws_ParamfileHandler.get_fromaws_findap_filetypesparams(str_Paramfolder,str_Paramfilename,str_Paramfilename)
@@ -643,7 +633,7 @@ class cls_Customfiles_Filetypehandler:
 		df_Invoicedetails.columns=lst_Headers_Invoicedetails
 		
 		if len(df_Invoicesummary)!=0:
-			str_destination_filepath = os.path.normpath(os.path.join(settings.MEDIA_ROOT, str_Paramfilename))
+			str_destination_filepath = os.path.normpath(os.path.join(str_my_MEDIA_ROOT, str_Paramfilename))
 			if os.path.isfile(str_destination_filepath):
 				os.remove(str_destination_filepath)
 			cls_Aws_ParamfileHandler.get_fromaws_findap_filetypesparams(str_Paramfolder,str_Paramfilename,str_Paramfilename)
