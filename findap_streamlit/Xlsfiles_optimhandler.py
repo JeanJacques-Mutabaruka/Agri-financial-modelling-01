@@ -58,12 +58,10 @@ class cls_Aws_ParamfileHandler:
 				# aws_access_key_id = str_my_AWS_ACCESS_KEY_ID,
 				# aws_secret_access_key = str_my_AWS_SECRET_ACCESS_KEY
 			)
-			# self.obj_logger.fn_log("S3 client initialized successfully.", "INFO")
 			print("S3 client initialized successfully.",)
 			return obj_session.resource('s3')
 		except Exception as var_error:
-			# self.obj_logger.fn_log(f"ERROR: Failed to initialize S3 client - {var_error}", "ERROR")
-			print(f"ERROR: Failed to initialize S3 client - {var_error}", )
+			print(f"ERROR: Failed to initialize S3 client...", )
 			return None
 
 	def fn_download_paramfile(self, str_aws_folder: str, str_aws_filename: str, str_local_folder: str) -> bool:
@@ -90,8 +88,6 @@ class cls_Aws_ParamfileHandler:
 			print(f"SUCCESS: Parameter file downloaded to {str_local_filepath}", )
 			return True
 		except Exception as var_error:
-			# self.obj_logger.fn_log(f"ERROR: Failed to download {str_s3_key} - {var_error}", "ERROR")
-			#print(f"ERROR: Failed to download {str_s3_key} - {var_error}", )
 			print(f"ERROR: Failed to download...", )
 			return False
 	
@@ -189,10 +185,8 @@ class cls_Customfiles_Filetypehandler:
 				
 				cls.bln_parameters_loaded = True  # Set flag to True
 
-				# cls.obj_logger.fn_log("SUCCESS: Parameters loaded from AWS file.", "INFO")
 			except Exception as var_error:
-				# cls.obj_logger.fn_log(f"ERROR: Failed to load parameters - {var_error}", "ERROR")
-				print(f"ERROR: Failed to load parameters - {var_error}")
+				print(f"ERROR: Failed to load parameters...")
 
 
 	@classmethod
