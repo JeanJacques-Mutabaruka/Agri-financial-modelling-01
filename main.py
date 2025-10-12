@@ -10,7 +10,7 @@ st.set_page_config(page_title="FINANCIAL MODELLING", layout="wide", page_icon=":
 
 # Initialize session state for menu navigation
 if "obj_menu_findata" not in st.session_state:
-    st.session_state.obj_menu_findata = "AGRICULTURAL FINANCIAL MODEL"
+    st.session_state.obj_menu_findata = "AGRIBUSINESS FINANCIAL MODEL"
 
 # Custom CSS for styling the sidebar and radio buttons
 st.sidebar.markdown("""
@@ -69,9 +69,6 @@ with st.sidebar:
         key='obj_menu_findata'
     )
 
-# Render the selected menu
-# if obj_menu_findata == "AGRIBUSINESS FIN MODEL - INTRO":
-#     findap_streamlit.agri_financial_model.cls_Introduction.fn_render_main()  # NEW ENTRY POINT
 if obj_menu_findata == "AGRIBUSINESS FINANCIAL MODEL":
     findap_streamlit.agri_financial_model.cls_AgriFinancialModel.fn_render_main()  # NEW ENTRY POINT
 # elif obj_menu_findata == "LOAD FINANCIAL DATA":
