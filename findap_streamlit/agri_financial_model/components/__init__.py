@@ -10,7 +10,8 @@ from . import (
     crop_direct_inputs,
     operating_expenses,
     assets,
-    financial_statements
+    financial_statements,
+    introduction 
 )
 
 __all__ = [
@@ -18,4 +19,6 @@ __all__ = [
     'assumptions',
     'crop_selection',
     'crop_direct_inputs',
-    'operating_exp',]
+    'operating_exp',
+    'introduction',
+    ]

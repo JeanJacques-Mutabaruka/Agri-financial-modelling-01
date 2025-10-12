@@ -61,7 +61,7 @@ with st.sidebar:
     obj_menu_findata = st.radio(
         "",  
         [
-            "AGRICULTURAL FINANCIAL MODEL"  # NEW OPTION
+            "AGRIBUSINESS FINANCIAL MODEL"  # NEW OPTION
             # "LOAD FINANCIAL DATA", 
             # "COMPARISON & ANALYSIS",  
             # "LOANS MANAGEMENT",
@@ -70,7 +70,9 @@ with st.sidebar:
     )
 
 # Render the selected menu
-if obj_menu_findata == "AGRICULTURAL FINANCIAL MODEL":
+# if obj_menu_findata == "AGRIBUSINESS FIN MODEL - INTRO":
+#     findap_streamlit.agri_financial_model.cls_Introduction.fn_render_main()  # NEW ENTRY POINT
+if obj_menu_findata == "AGRIBUSINESS FINANCIAL MODEL":
     findap_streamlit.agri_financial_model.cls_AgriFinancialModel.fn_render_main()  # NEW ENTRY POINT
 # elif obj_menu_findata == "LOAD FINANCIAL DATA":
 #     findap_streamlit.ebm_etax_data_analysis.cls_ebm_etax_data_analysis.fn_get_ebm_etax_dataanalyis()

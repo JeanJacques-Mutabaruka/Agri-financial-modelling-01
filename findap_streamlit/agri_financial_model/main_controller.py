@@ -11,10 +11,11 @@ from findap_streamlit.agri_financial_model.components import (
     crop_direct_inputs,
     operating_expenses,
     assets,
-    financial_statements
+    financial_statements,
+    introduction
 )
 
-
+    
 class cls_AgriFinancialModel:
     """Main controller class for Agricultural Financial Model"""
     
@@ -46,27 +47,31 @@ class cls_AgriFinancialModel:
         st.markdown("""
         <style>
             .stTabs [data-baseweb="tab-list"] button[data-testid="stTab"]:nth-child(1) {
-                background-color: #00B050; border-radius: 15px; margin: 1px;padding: 20px;
+                background-color: #4A90E2; border-radius: 15px; margin: 1px; padding: 20px;
                 color: white;
             }
             .stTabs [data-baseweb="tab-list"] button[data-testid="stTab"]:nth-child(2) {
-                background-color: #0000FF; border-radius: 15px; margin: 1px;padding: 20px;
+                background-color: #00B050; border-radius: 15px; margin: 1px; padding: 20px;
                 color: white;
             }
             .stTabs [data-baseweb="tab-list"] button[data-testid="stTab"]:nth-child(3) {
-                background-color: #FF9800; border-radius: 15px; margin: 1px;padding: 20px;
+                background-color: #0000FF; border-radius: 15px; margin: 1px; padding: 20px;
                 color: white;
             }
             .stTabs [data-baseweb="tab-list"] button[data-testid="stTab"]:nth-child(4) {
-                background-color: #BE5014; border-radius: 15px; margin: 1px;padding: 20px;
+                background-color: #FF9800; border-radius: 15px; margin: 1px; padding: 20px;
                 color: white;
             }
             .stTabs [data-baseweb="tab-list"] button[data-testid="stTab"]:nth-child(5) {
-                background-color: #F44336; border-radius: 15px; margin: 1px;padding: 20px;
+                background-color: #BE5014; border-radius: 15px; margin: 1px; padding: 20px;
                 color: white;
             }
             .stTabs [data-baseweb="tab-list"] button[data-testid="stTab"]:nth-child(6) {
-                background-color: #607D8B; border-radius: 15px; margin: 1px;padding: 20px;
+                background-color: #F44336; border-radius: 15px; margin: 1px; padding: 20px;
+                color: white;
+            }
+            .stTabs [data-baseweb="tab-list"] button[data-testid="stTab"]:nth-child(7) {
+                background-color: #607D8B; border-radius: 15px; margin: 1px; padding: 20px;
                 color: white;
             }
         </style>
@@ -93,18 +98,21 @@ class cls_AgriFinancialModel:
                     </div>
         """, unsafe_allow_html=True)
             
-        # Create tabs
-        tab1, tab2, tab3, tab4, tab5, tab6, = st.tabs([
+        # Create tabs with Welcome tab first
+        tab0, tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs([
+            "🏠 Welcome",
             "📊 Dashboard",
             "🌱⚙️ Products Inputs",
             "⚙️ Assumptions",
             "💰 Operating Expenses",
             "🏭 Assets",
             "📈 Financial Statements",
-            # "🌱 Crop Selection",
         ])
         
         # Render each component in its respective tab
+        with tab0:
+            introduction.cls_Introduction.fn_render()
+        
         with tab1:
             dashboard.cls_Dashboard.fn_render()
 
@@ -122,6 +130,3 @@ class cls_AgriFinancialModel:
         
         # with tab6:
         #     financial_statements.cls_FinancialStatements.fn_render()
-
-        # with tab3:
-        #     crop_selection.cls_CropSelection.fn_render()
